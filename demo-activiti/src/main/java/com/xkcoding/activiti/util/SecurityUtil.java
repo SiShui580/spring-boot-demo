@@ -21,7 +21,7 @@ import java.util.Collection;
  * @date Created in 2019-07-01 18:38
  */
 @Component
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor(onConstructor = @__(@Autowired))
 public class SecurityUtil {
 
     private final UserDetailsService userDetailsService;

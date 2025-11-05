@@ -24,7 +24,7 @@ import java.security.NoSuchAlgorithmException;
  */
 @Slf4j
 @Service
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor(onConstructor = @__(@Autowired))
 public class PersonServiceImpl implements PersonService {
     private final PersonRepository personRepository;
 
