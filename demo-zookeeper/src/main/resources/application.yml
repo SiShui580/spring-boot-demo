@@ -1,3 +1,7 @@
+spring:
+  profiles:
+    active: dev
+
 server:
   port: 8080
   servlet:
@@ -5,5 +9,5 @@ server:
 
 zk:
   url: 127.0.0.1:2181
-  timeout: 1000
-  retry: 3
+  timeout: 5000
+  retry: 5
