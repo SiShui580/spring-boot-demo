@@ -18,7 +18,7 @@ import java.util.List;
  * @date Created in 2019-09-04 16:40
  */
 @RestController
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor(onConstructor = @__(@Autowired))
 public class UserController {
     private final UserMapper userMapper;
 

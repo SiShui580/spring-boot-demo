@@ -21,7 +21,7 @@ import java.util.List;
  * @date Created in 2019-09-04 17:57
  */
 @SpringBootApplication
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor(onConstructor = @__(@Autowired))
 public class SpringBootDemoDynamicDatasourceApplication implements CommandLineRunner {
     private final DatasourceConfigMapper configMapper;
 

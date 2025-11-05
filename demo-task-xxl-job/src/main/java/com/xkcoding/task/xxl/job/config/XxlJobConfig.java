@@ -20,7 +20,8 @@ import org.springframework.context.annotation.Configuration;
 @Slf4j
 @Configuration
 @EnableConfigurationProperties(XxlJobProps.class)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@Configuration
+@RequiredArgsConstructor(onConstructor = @__(@Autowired))
 public class XxlJobConfig {
     private final XxlJobProps xxlJobProps;
 

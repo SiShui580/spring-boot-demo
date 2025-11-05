@@ -33,7 +33,8 @@ import java.util.stream.Collectors;
 @Slf4j
 @RestController
 @RequestMapping("/oauth")
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@Controller
+@RequiredArgsConstructor(onConstructor = @__(@Autowired))
 public class OauthController {
     private final AuthRequestFactory factory;
 

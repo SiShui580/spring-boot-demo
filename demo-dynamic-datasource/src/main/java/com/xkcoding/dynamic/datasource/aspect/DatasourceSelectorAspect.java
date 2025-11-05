@@ -3,6 +3,7 @@ package com.xkcoding.dynamic.datasource.aspect;
 import com.xkcoding.dynamic.datasource.annotation.DefaultDatasource;
 import com.xkcoding.dynamic.datasource.datasource.DatasourceConfigContextHolder;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.Signature;
 import org.aspectj.lang.annotation.AfterReturning;
@@ -28,9 +29,10 @@ import java.lang.reflect.Method;
  * @author yangkai.shen
  * @date Created in 2019-09-04 16:52
  */
+@Slf4j
 @Aspect
 @Component
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor(onConstructor = @__(@Autowired))
 public class DatasourceSelectorAspect {
     @Pointcut("execution(public * com.xkcoding.dynamic.datasource.controller.*.*(..))")
     public void datasourcePointcut() {

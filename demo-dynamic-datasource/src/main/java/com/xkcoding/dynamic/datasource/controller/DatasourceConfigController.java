@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
  * @date Created in 2019-09-04 17:31
  */
 @RestController
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor(onConstructor = @__(@Autowired))
 public class DatasourceConfigController {
     private final DatasourceConfigMapper configMapper;
 
