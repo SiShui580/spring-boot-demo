@@ -9,6 +9,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.DependsOn;
+
+import java.util.concurrent.TimeUnit;
 
 /**
  * <p>
@@ -29,10 +32,21 @@ public class ZkConfig {
     }
 
     @Bean
-    public CuratorFramework curatorFramework() {
-        RetryPolicy retryPolicy = new ExponentialBackoffRetry(zkProps.getTimeout(), zkProps.getRetry());
-        CuratorFramework client = CuratorFrameworkFactory.newClient(zkProps.getUrl(), retryPolicy);
+    @DependsOn("testingServer")
+    public CuratorFramework curatorFramework() throws InterruptedException {
+        RetryPolicy retryPolicy = new ExponentialBackoffRetry(1000, 3);
+        CuratorFramework client = CuratorFrameworkFactory.builder()
+                .connectString(zkProps.getUrl())
+                .sessionTimeoutMs(60000)
+                .connectionTimeoutMs(15000)
+                .retryPolicy(retryPolicy)
+                .build();
         client.start();
+        // 等待连接建立
+        if (!client.blockUntilConnected(zkProps.getTimeout(), TimeUnit.MILLISECONDS)) {
+            client.close();
+            throw new RuntimeException("Failed to connect to Zookeeper server at " + zkProps.getUrl());
+        }
         return client;
     }
 }
